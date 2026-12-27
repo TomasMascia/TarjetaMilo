@@ -1483,28 +1483,28 @@ img {
     opacity: 0.84;
 }
 
-/* #6: Paint divider star-pose (subtle pastel blend) */
+/* #6: Paint divider star-pose (balanced camouflage) */
 .camo-divider-star {
-    right: 18px;
+    right: 16px;
     top: 50%;
     transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    opacity: 0.72;
+    width: 52px;
+    height: 52px;
+    opacity: 0.88;
 }
 
 .camo-divider-star .cham-body {
-    stroke: rgba(15, 23, 42, 0.08);
-    stroke-width: 1;
+    stroke: rgba(15, 23, 42, 0.22);
+    stroke-width: 1.35;
 }
 
 .camo-divider-star .cham-limb {
-    filter: drop-shadow(0 0 0.5px rgba(15, 23, 42, 0.1));
+    filter: drop-shadow(0 0 1px rgba(15, 23, 42, 0.24));
 }
 
 .camo-divider-star:hover {
     transform: translateY(-50%) scale(1.1) rotate(5deg);
-    opacity: 0.95;
+    opacity: 1;
 }
 
 /* #7: Venue card cyan bricks lean */
@@ -1525,13 +1525,22 @@ img {
     opacity: 0.84;
 }
 
-/* #9: Footer Boss dark slate + party hat */
+/* #9: Footer Boss dark slate + party hat (top-left so it's clear of the floating sound button) */
 .camo-footer-boss {
-    bottom: 14px;
-    right: 16px;
-    width: 64px;
-    height: 76px;
-    opacity: 0.82;
+    top: 16px;
+    left: 16px;
+    width: 62px;
+    height: 74px;
+    opacity: 0.88;
+}
+
+.camo-footer-boss .cham-body {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1.25;
+}
+
+.camo-footer-boss .cham-limb {
+    filter: drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.18));
 }
 
 /* =========================================
@@ -1862,16 +1871,22 @@ img {
         padding: 0.72rem 0.4rem;
     }
 
+    .divider-tag {
+        font-size: 0.66rem;
+        padding: 0.24rem 0.78rem;
+        letter-spacing: 1.4px;
+    }
+
     .camo-divider-star {
-        right: 8px;
-        width: 50px;
-        height: 50px;
+        right: 10px;
+        width: 46px;
+        height: 46px;
     }
 
     .camo-footer-boss {
-        right: 10px;
-        bottom: 10px;
-        width: 58px;
-        height: 68px;
+        top: 12px;
+        left: 12px;
+        width: 54px;
+        height: 64px;
     }
 }
