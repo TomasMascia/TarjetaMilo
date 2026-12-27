@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milo • Cumple 9 Años | Meccha Chameleon</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2316a34a'/%3E%3Ccircle cx='32' cy='21' r='9' fill='%23fff'/%3E%3Cpath d='M20 34c0-4 5-6 12-6s12 2 12 6v12c0 3-2 5-5 5h-2v6h-4v-6h-2v6h-4v-6h-2c-3 0-5-2-5-5V34z' fill='%23fff'/%3E%3Ccircle cx='49' cy='15' r='7' fill='%23facc15'/%3E%3Ctext x='49' y='19' font-size='11' font-weight='bold' text-anchor='middle' fill='%230f172a' font-family='sans-serif'%3E9%3C/text%3E%3C/svg%3E">
+    <meta name="description"
+        content="¡Milo cumple 9 años! Invitación interactiva temática Meccha Chameleon. Encontrá los 9 camaleones escondidos y hacelos explotar. Sábado 9 de Enero.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Milo • Cumple 9 Años | Misión Meccha Chameleon">
+    <meta property="og:description"
+        content="¡Te invito a mi cumple! Sábado 9 de Enero. ¿Podés encontrar los 9 camaleones escondidos en la tarjeta?">
+    <meta property="og:image" content="assets/images/hero-meccha-chameleon.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css?v=1">
+</head>
+
+<body>
+
+    <!-- Ambient paint & pixel particles background -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Full-viewport interactive explosion FX canvas -->
+    <canvas id="explosion-canvas" aria-hidden="true"></canvas>
+
+    <!-- Radar scanner visual wave -->
+    <div id="radar-wave" class="radar-wave" aria-hidden="true"></div>
+
+    <!-- Splash / Opening Overlay (same flow as reference invitation) -->
+    <div id="envelope-overlay" class="envelope-overlay">
+        <div class="envelope-card">
+            <div class="envelope-paint-bar" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="envelope-issue-tag">MISIÓN CAMALEÓN • EDICIÓN NIVEL 9</div>
+
+            <div class="envelope-monogram" aria-hidden="true">
+                <svg class="monogram-chameleon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="monoCamo" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="48%" stop-color="#ffffff" />
+                            <stop offset="52%" stop-color="#4ade80" />
+                            <stop offset="76%" stop-color="#06b6d4" />
+                            <stop offset="100%" stop-color="#facc15" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Party hat -->
+                    <polygon points="40,5 31,19 49,19" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+                    <circle cx="40" cy="5" r="3" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+                    <!-- Featureless Meccha Chameleon mannequin figure -->
+                    <circle cx="40" cy="28" r="10.5" fill="url(#monoCamo)" stroke="#0f172a" stroke-width="2.8" />
+                    <path d="M27 42C27 38.5 32.5 37 40 37C47.5 37 53 38.5 53 42L56 53C56.7 55.2 55 57.5 52.8 57.5H49L48 69C48 71.2 46.2 73 44 73H42C39.8 73 38.5 71.2 38.5 69V60H41.5V69H38.5M31 57.5H27.2C25 57.5 23.3 55.2 24 53L27 42Z"
+                        fill="url(#monoCamo)" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round" />
+                    <rect x="31" y="39" width="18" height="21" rx="7" fill="url(#monoCamo)" stroke="#0f172a" stroke-width="2.8" />
+                    <rect x="31" y="57" width="7.2" height="15" rx="3.6" fill="#ffffff" stroke="#0f172a" stroke-width="2.8" />
+                    <rect x="41.8" y="57" width="7.2" height="15" rx="3.6" fill="#4ade80" stroke="#0f172a" stroke-width="2.8" />
+                    <path d="M30 42L21 35" stroke="#0f172a" stroke-width="6.5" stroke-linecap="round" />
+                    <path d="M30 42L21 35" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" />
+                    <path d="M50 42L60 35" stroke="#0f172a" stroke-width="6.5" stroke-linecap="round" />
+                    <path d="M50 42L60 35" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" />
+                </svg>
+                <span class="monogram-level-badge">9</span>
+            </div>
+
+            <h1 class="envelope-title">MILO</h1>
+            <div class="envelope-subtitle">CUMPLE 9 AÑOS</div>
+            <div class="envelope-divider"></div>
+            <p class="envelope-quote">
+                ¡Atención Buscadores! <strong>9 camaleones</strong> se pintaron y se escondieron en esta invitación.
+                <br>¿Podés encontrarlos y hacerlos explotar?
+            </p>
+            <button id="btn-open-envelope" class="envelope-btn" type="button">
+                <span>Abrir Invitación</span>
+                <span class="btn-sparkle" aria-hidden="true">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Seeker HUD (appears once invitation is opened) -->
+    <header id="seeker-hud" class="seeker-hud" aria-label="Panel de búsqueda de camaleones">
+        <div class="hud-inner">
+            <div class="hud-score-block">
+                <span class="hud-icon" aria-hidden="true">🎯</span>
+                <div class="hud-score-text">
+                    <span class="hud-label">CAMALEONES</span>
+                    <span class="hud-count"><strong id="hud-found">0</strong> / <span id="hud-total">9</span></span>
+                </div>
+            </div>
+
+            <div class="hud-progress-track" aria-hidden="true">
+                <div id="hud-progress-fill" class="hud-progress-fill"></div>
+            </div>
+
+            <div class="hud-actions">
+                <button id="btn-radar" class="hud-btn hud-btn-radar" type="button" title="Escanear una pista">
+                    <span aria-hidden="true">📡</span>
+                    <span>Pista</span>
+                </button>
+                <button id="btn-reset-top" class="hud-btn hud-btn-icon" type="button" title="Volver a esconderlos" aria-label="Volver a esconder camaleones">
+                    <span aria-hidden="true">🔄</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="invitation-wrapper">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-media-frame">
+                <img src="assets/images/hero-meccha-chameleon.jpg"
+                    alt="Milo cumple 9 años - Fiesta Meccha Chameleon"
+                    class="hero-art-img"
+                    onerror="this.classList.add('img-fallback')">
+            </div>
+
+            <div class="hero-caption-band">
+                <!-- HIDDEN CHAMELEON #1: Agachado camuflado blanco en la esquina inferior izquierda de la portada -->
+                <button type="button"
+                    class="hidden-chameleon camo-hero-band"
+                    data-chameleon-id="1"
+                    data-camo-color="#22c55e"
+                    data-camo-accent="#facc15"
+                    data-callouts="¡BOOM!|¡TE VI!"
+                    aria-label="Camaleón escondido 1">
+                    <span class="chameleon-alert" aria-hidden="true">!</span>
+                    <svg class="chameleon-svg" viewBox="0 0 72 72" fill="none">
+                        <circle cx="36" cy="18" r="9.5" fill="#fbfcfb" class="cham-body" />
+                        <rect x="27" y="29" width="18" height="23" rx="8" fill="#ffffff" class="cham-body" />
+                        <path d="M27 34L14 39" stroke="#f8faf9" stroke-width="7.5" stroke-linecap="round" class="cham-limb" />
+                        <path d="M45 34L58 29" stroke="#fbfcfb" stroke-width="7.5" stroke-linecap="round" class="cham-limb" />
+                        <rect x="28" y="49" width="7" height="17" rx="3.5" fill="#f8faf9" class="cham-body" />
+                        <rect x="37" y="49" width="7" height="17" rx="3.5" fill="#ffffff" class="cham-body" />
+                    </svg>
+                </button>
+
+                <div class="hero-badge-row">
+                    <span class="hero-date-chip">9 de Enero</span>
+                    <span class="hero-age-chip">9 Años</span>
+                </div>
+                <h1 class="hero-name">Milo</h1>
+                <p class="hero-subtitle">TE INVITA A SU CUMPLE</p>
+            </div>
+        </section>
+
+        <!-- SECTION 01: LA MISIÓN (Explicación de los 9 camaleones escondidos) -->
+        <section class="card-section reveal-on-scroll" id="sec-mision">
+            <!-- HIDDEN CHAMELEON #2: Asomando camuflado blanco/gris suave en la esquina superior izquierda de La Misión -->
+            <button type="button"
+                class="hidden-chameleon camo-mission-corner"
+                data-chameleon-id="2"
+                data-camo-color="#06b6d4"
+                data-camo-accent="#4ade80"
+                data-callouts="¡ATRAPADO!|¡BUEN OJO!"
+                aria-label="Camaleón escondido 2">
+                <span class="chameleon-alert" aria-hidden="true">!</span>
+                <svg class="chameleon-svg" viewBox="0 0 64 76" fill="none">
+                    <circle cx="32" cy="18" r="9.5" fill="#f8faf9" class="cham-body" />
+                    <rect x="23" y="29" width="18" height="24" rx="8" fill="#fbfcfb" class="cham-body" />
+                    <path d="M23 35L11 23" stroke="#f8faf9" stroke-width="7.5" stroke-linecap="round" class="cham-limb" />
+                    <path d="M41 35L53 45" stroke="#fbfcfb" stroke-width="7.5" stroke-linecap="round" class="cham-limb" />
+                    <rect x="24" y="50" width="7" height="18" rx="3.5" fill="#f8faf9" class="cham-body" />
+                    <rect x="33" y="50" width="7" height="18" rx="3.5" fill="#fbfcfb" class="cham-body" />
+                </svg>
+            </button>
+
+            <div class="section-header">
+                <span class="section-ordinal">01 / LA MISIÓN</span>
+                <div class="section-icon-badge badge-lime">
+                    <svg class="section-animated-icon" viewBox="0 0 48 48" fill="none">
+                        <circle cx="22" cy="22" r="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5" />
+                        <path d="M31 31L40 40" stroke="#15803d" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="22" cy="18" r="3" fill="#15803d" />
+                        <path d="M17.5 27C17.5 24 19.5 22.5 22 22.5C24.5 22.5 26.5 24 26.5 27" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2 class="section-main-title">Encontrá los 9 Camaleones</h2>
+            </div>
+
+            <div class="section-body">
+                <p class="mission-intro-text">
+                    Esta invitación tiene un juego secreto de <strong>Meccha Chameleon</strong>:
+                    hay <strong>9 camaleones escondidos</strong> y camuflados por toda la tarjeta.
+                    Tu misión es encontrarlos a todos y tocarlos para hacerlos explotar.
+                </p>
+
+                <div class="mission-steps-grid">
+                    <div class="mission-step-card">
+                        <span class="mission-step-num">1</span>
+                        <div class="mission-step-copy">
+                            <strong class="mission-step-title">Buscalos</strong>
+                            <span class="mission-step-desc">Están camuflados por toda la invitación.</span>
+                        </div>
+                    </div>
+                    <div class="mission-step-card">
+                        <span class="mission-step-num">2</span>
+                        <div class="mission-step-copy">
+                            <strong class="mission-step-title">Tocalos</strong>
+                            <span class="mission-step-desc">Al tocarlos explotan como en el juego.</span>
+                        </div>
+                    </div>
+                    <div class="mission-step-card">
+                        <span class="mission-step-num">3</span>
+                        <div class="mission-step-copy">
+                            <strong class="mission-step-title">Completá 9/9</strong>
+                            <span class="mission-step-desc">Si te falta alguno, usá el botón Pista arriba.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: CUÁNDO Y A QUÉ HORA (Countdown + Calendar) -->
+        <section class="card-section reveal-on-scroll" id="sec-horario">
+            <!-- HIDDEN CHAMELEON #4: Agachado camuflado blanco con puntitos en la esquina superior derecha de la card -->
+            <button type="button"
+                class="hidden-chameleon camo-card-corner"
+                data-chameleon-id="4"
+                data-camo-color="#06b6d4"
+                data-camo-accent="#4ade80"
+                data-callouts="¡POOF!|¡CAZADO!"
+                aria-label="Camaleón escondido 4">
+                <span class="chameleon-alert" aria-hidden="true">!</span>
+                <svg class="chameleon-svg" viewBox="0 0 84 64" fill="none">
+                    <defs>
+                        <pattern id="pat-dots-2" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <rect width="10" height="10" fill="#f8faf9" />
+                            <circle cx="3" cy="3" r="1.2" fill="#e2e8f0" />
+                        </pattern>
+                    </defs>
+                    <!-- Crouching stealth pose -->
+                    <circle cx="24" cy="24" r="9.5" fill="url(#pat-dots-2)" class="cham-body" />
+                    <path d="M27 32C36 27 50 28 57 38C60 42 56 49 49 49H30C24 49 21 43 24 37L27 32Z" fill="url(#pat-dots-2)" class="cham-body" />
+                    <path d="M25 46L14 53" stroke="url(#pat-dots-2)" stroke-width="8" stroke-linecap="round" class="cham-limb" />
+                    <path d="M55 45L69 52" stroke="url(#pat-dots-2)" stroke-width="8" stroke-linecap="round" class="cham-limb" />
+                </svg>
+            </button>
+
+            <div class="section-header">
+                <span class="section-ordinal">02 / CUÁNDO Y A QUÉ HORA</span>
+                <div class="section-icon-badge badge-lime">
+                    <svg class="section-animated-icon" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="25" r="16" fill="#dcfce7" stroke="#0f172a" stroke-width="3" />
+                        <path d="M24 15V25L31 29" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M18 6H30" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M24 6V9" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2 class="section-main-title">Día & Horario</h2>
+            </div>
+
+            <div class="section-body">
+                <div class="event-date-highlight">
+                    <div class="event-date-badge">
+                        <span id="display-date">Sábado 9 de Enero • 2027</span>
+                    </div>
+                    <div class="event-hours-pill">
+                        <span>⏰</span>
+                        <span id="display-hours-top">16:00 a 19:00 hs</span>
+                    </div>
+                </div>
+
+                <div class="countdown-wrapper">
+                    <div class="countdown-grid">
+                        <div class="countdown-box">
+                            <span id="cd-days" class="countdown-number">00</span>
+                            <span class="countdown-label">Días</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span id="cd-hours" class="countdown-number">00</span>
+                            <span class="countdown-label">Horas</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span id="cd-minutes" class="countdown-number">00</span>
+                            <span class="countdown-label">Min</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span id="cd-seconds" class="countdown-number">00</span>
+                            <span class="countdown-label">Seg</span>
+                        </div>
+                    </div>
+
+                    <!-- HIDDEN CHAMELEON #5: Asomando rígido al borde de la cuenta regresiva, pintado verde menta -->
+                    <button type="button"
+                        class="hidden-chameleon camo-countdown-peek"
+                        data-chameleon-id="5"
+                        data-camo-color="#4ade80"
+                        data-camo-accent="#16a34a"
+                        data-callouts="¡ATRAPADO!|¡SPLASH!"
+                        aria-label="Camaleón escondido 5">
+                        <span class="chameleon-alert" aria-hidden="true">!</span>
+                        <svg class="chameleon-svg" viewBox="0 0 60 80" fill="none">
+                            <!-- Sideways peeking pose -->
+                            <circle cx="32" cy="18" r="10" fill="#dcfce7" class="cham-body" />
+                            <rect x="23" y="29" width="18" height="27" rx="8" fill="#ecfdf5" class="cham-body" />
+                            <path d="M23 36L11 27" stroke="#bbf7d0" stroke-width="8" stroke-linecap="round" class="cham-limb" />
+                            <path d="M41 37L51 48" stroke="#dcfce7" stroke-width="8" stroke-linecap="round" class="cham-limb" />
+                            <rect x="24" y="53" width="7" height="20" rx="3.5" fill="#bbf7d0" class="cham-body" />
+                            <rect x="33" y="53" width="7" height="20" rx="3.5" fill="#dcfce7" class="cham-body" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="btn-with-chameleon">
+                    <button id="btn-add-gcal" class="btn-editorial btn-lime" type="button">
+                        <svg class="btn-animated-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>Agendar en Google Calendar</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAINT STRIPE DIVIDER WITH HIDDEN CHAMELEON #6 -->
+        <div class="camo-divider-strip" aria-label="Separador interactivo">
+            <div class="paint-stripe-bg"></div>
+            <span class="divider-tag">ZONA DE CAMUFLAJE</span>
+
+            <!-- HIDDEN CHAMELEON #6: Pose estrella camuflado suave en los tonos pastel de la zona de camuflaje -->
+            <button type="button"
+                class="hidden-chameleon camo-divider-star"
+                data-chameleon-id="6"
+                data-camo-color="#f43f5e"
+                data-camo-accent="#facc15"
+                data-callouts="¡KABOOM!|¡PINTURA!"
+                aria-label="Camaleón escondido 6">
+                <span class="chameleon-alert" aria-hidden="true">!</span>
+                <svg class="chameleon-svg" viewBox="0 0 80 80" fill="none">
+                    <defs>
+                        <linearGradient id="grad-divider-6" x1="0" y1="40" x2="80" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fdf3d6" />
+                            <stop offset="55%" stop-color="#fbe7e2" />
+                            <stop offset="100%" stop-color="#fbe1e6" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Star jump freeze pose -->
+                    <circle cx="40" cy="17" r="9.5" fill="url(#grad-divider-6)" class="cham-body" />
+                    <rect x="31" y="28" width="18" height="24" rx="8" fill="url(#grad-divider-6)" class="cham-body" />
+                    <path d="M31 33L13 19" stroke="url(#grad-divider-6)" stroke-width="9" stroke-linecap="round" class="cham-limb" />
+                    <path d="M49 33L67 19" stroke="url(#grad-divider-6)" stroke-width="9" stroke-linecap="round" class="cham-limb" />
+                    <path d="M35 50L19 70" stroke="url(#grad-divider-6)" stroke-width="9" stroke-linecap="round" class="cham-limb" />
+                    <path d="M45 50L61 70" stroke="url(#grad-divider-6)" stroke-width="9" stroke-linecap="round" class="cham-limb" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- SECTION 03: DÓNDE ES (Location & Time) -->
+        <section class="card-section reveal-on-scroll" id="sec-lugar">
+            <div class="section-header">
+                <span class="section-ordinal">03 / DÓNDE ES</span>
+                <div class="section-icon-badge badge-cyan">
+                    <svg class="section-animated-icon" viewBox="0 0 48 48" fill="none">
+                        <path d="M24 7C16.8 7 11 12.8 11 20C11 30 24 42 24 42C24 42 37 30 37 20C37 12.8 31.2 7 24 7Z"
+                            fill="#cffafe" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
+                        <circle cx="24" cy="20" r="5.5" fill="#06b6d4" stroke="#0f172a" stroke-width="3" />
+                    </svg>
+                </div>
+                <h2 class="section-main-title">El Lugar de la Fiesta</h2>
+            </div>
+
+            <div class="section-body">
+                <div class="event-details-card">
+                    <!-- HIDDEN CHAMELEON #7: Apoyado en la tarjeta de dirección, pintado celeste/crema -->
+                    <button type="button"
+                        class="hidden-chameleon camo-venue-lean"
+                        data-chameleon-id="7"
+                        data-camo-color="#06b6d4"
+                        data-camo-accent="#facc15"
+                        data-callouts="¡POW!|¡ENCONTRADO!"
+                        aria-label="Camaleón escondido 7">
+                        <span class="chameleon-alert" aria-hidden="true">!</span>
+                        <svg class="chameleon-svg" viewBox="0 0 70 86" fill="none">
+                            <defs>
+                                <pattern id="pat-bricks-5" width="14" height="10" patternUnits="userSpaceOnUse">
+                                    <rect width="14" height="10" fill="#ecfeff" />
+                                    <path d="M0 5H14M7 0V5M0 5V10" stroke="#a5f3fc" stroke-width="1.2" />
+                                </pattern>
+                            </defs>
+                            <!-- Leaning cool pose -->
+                            <circle cx="38" cy="18" r="10" fill="url(#pat-bricks-5)" class="cham-body" />
+                            <rect x="27" y="29" width="19" height="27" rx="8" transform="rotate(8 36 42)" fill="url(#pat-bricks-5)" class="cham-body" />
+                            <path d="M27 36L14 44" stroke="url(#pat-bricks-5)" stroke-width="8" stroke-linecap="round" class="cham-limb" />
+                            <path d="M46 37L58 30" stroke="url(#pat-bricks-5)" stroke-width="8" stroke-linecap="round" class="cham-limb" />
+                            <path d="M31 55L24 76" stroke="url(#pat-bricks-5)" stroke-width="8.5" stroke-linecap="round" class="cham-limb" />
+                            <path d="M42 56L48 76" stroke="url(#pat-bricks-5)" stroke-width="8.5" stroke-linecap="round" class="cham-limb" />
+                        </svg>
+                    </button>
+
+                    <h3 id="display-venue-name" class="event-venue-name">Av. Nuestra Señora del Rosario 2165</h3>
+
+                    <div class="event-time-row">
+                        <div class="event-time-badge">
+                            <span id="display-time-start">16:00 hs</span>
+                        </div>
+                        <span class="event-time-sep">a</span>
+                        <div class="event-time-badge">
+                            <span id="display-time-end">19:00 hs</span>
+                        </div>
+                    </div>
+
+                    <p id="display-address" class="event-address">
+                        Avenida Nuestra Señora del Rosario 2165<br>
+                        Rosario, Santa Fe
+                    </p>
+                </div>
+
+                <div class="map-embed-wrap">
+                    <iframe
+                        title="Mapa de Avenida Nuestra Señora del Rosario 2165"
+                        src="https://maps.google.com/maps?q=Avenida+Nuestra+Se%C3%B1ora+del+Rosario+2165,+Rosario,+Santa+Fe,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <a id="btn-maps-link"
+                    href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Nuestra+Se%C3%B1ora+del+Rosario+2165%2C+Rosario%2C+Santa+Fe%2C+Argentina"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn-editorial btn-cyan">
+                    <svg class="btn-animated-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Cómo Llegar (Google Maps)</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 04: ¡HAY PILETA! (Malla y toalla) -->
+        <section class="card-section reveal-on-scroll" id="sec-pileta">
+            <!-- HIDDEN CHAMELEON #3: Nadando/flotando camuflado celeste agua en la tarjeta de Pileta -->
+            <button type="button"
+                class="hidden-chameleon camo-pool-swim"
+                data-chameleon-id="3"
+                data-camo-color="#0ea5e9"
+                data-camo-accent="#38bdf8"
+                data-callouts="¡SPLASH!|¡AL AGUA!"
+                aria-label="Camaleón escondido 3">
+                <span class="chameleon-alert" aria-hidden="true">!</span>
+                <svg class="chameleon-svg" viewBox="0 0 88 50" fill="none">
+                    <defs>
+                        <pattern id="pat-pool-3" width="14" height="10" patternUnits="userSpaceOnUse">
+                            <rect width="14" height="10" fill="#f7fbff" />
+                            <path d="M0 5Q3.5 2 7 5T14 5" stroke="#e0f2fe" stroke-width="1.3" fill="none" />
+                        </pattern>
+                    </defs>
+                    <!-- Horizontal swimming / floating pose -->
+                    <circle cx="18" cy="24" r="9" fill="url(#pat-pool-3)" class="cham-body" />
+                    <rect x="28" y="16" width="28" height="16" rx="7.5" fill="url(#pat-pool-3)" class="cham-body" />
+                    <path d="M35 16L24 8" stroke="url(#pat-pool-3)" stroke-width="7" stroke-linecap="round" class="cham-limb" />
+                    <path d="M38 32L29 41" stroke="url(#pat-pool-3)" stroke-width="7" stroke-linecap="round" class="cham-limb" />
+                    <rect x="54" y="17" width="22" height="6.5" rx="3.2" fill="url(#pat-pool-3)" class="cham-body" />
+                    <rect x="54" y="25.5" width="20" height="6.5" rx="3.2" fill="url(#pat-pool-3)" class="cham-body" />
+                </svg>
+            </button>
+
+            <div class="section-header">
+                <span class="section-ordinal">04 / ¡HAY PILETA!</span>
+                <div class="section-icon-badge badge-pool">
+                    <svg class="section-animated-icon" viewBox="0 0 48 48" fill="none">
+                        <path d="M8 29C11 26.5 14 26.5 17 29C20 31.5 23 31.5 26 29C29 26.5 32 26.5 35 29C37 30.6 38.6 31.1 40 30.8"
+                            stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+                        <path d="M8 36C11 33.5 14 33.5 17 36C20 38.5 23 38.5 26 36C29 33.5 32 33.5 35 36C37 37.6 38.6 38.1 40 37.8"
+                            stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="24" cy="16" r="5.5" fill="#fde047" stroke="#0284c7" stroke-width="2.5" />
+                    </svg>
+                </div>
+                <h2 class="section-main-title">Traé tu Malla y Toalla</h2>
+            </div>
+
+            <div class="section-body">
+                <p class="pool-intro-text">
+                    ¡Vamos a tener <strong>pileta</strong> para refrescarnos y disfrutar la tarde!
+                    No te olvides de preparar tu mochila antes de venir.
+                </p>
+
+                <div class="pool-items-grid">
+                    <div class="pool-item-pill">
+                        <span class="pool-item-dot" aria-hidden="true"></span>
+                        <span>Malla</span>
+                    </div>
+                    <div class="pool-item-pill">
+                        <span class="pool-item-dot" aria-hidden="true"></span>
+                        <span>Toalla</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+        <section class="card-section reveal-on-scroll" id="sec-rsvp">
+            <div class="section-header">
+                <span class="section-ordinal">05 / CONFIRMACIÓN</span>
+                <div class="section-icon-badge badge-yellow">
+                    <svg class="section-animated-icon" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="12" width="32" height="24" rx="5" fill="#fef08a" stroke="#0f172a" stroke-width="3" />
+                        <path d="M10 15L24 26L38 15" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="38" cy="12" r="5" fill="#22c55e" stroke="#0f172a" stroke-width="2.5" />
+                    </svg>
+                </div>
+                <h2 class="section-main-title">¿Venís a Jugar?</h2>
+            </div>
+
+            <div class="section-body">
+                <div class="rsvp-clarification-box">
+                    <div class="rsvp-info-badge" aria-hidden="true">i</div>
+                    <div class="rsvp-clarification-text">
+                        <strong>Confirmá tu asistencia</strong>
+                        <p>Completá los datos y enviá tu confirmación por WhatsApp. Si vienen hermanos o amigos juntos, podés agregarlos abajo.</p>
+                    </div>
+
+                    <!-- HIDDEN CHAMELEON #8: Escondido en la cajita amarilla de info -->
+                    <button type="button"
+                        class="hidden-chameleon camo-rsvp-yellow"
+                        data-chameleon-id="8"
+                        data-camo-color="#facc15"
+                        data-camo-accent="#f97316"
+                        data-callouts="¡ZAS!|¡BUEN OJO!"
+                        aria-label="Camaleón escondido 8">
+                        <span class="chameleon-alert" aria-hidden="true">!</span>
+                        <svg class="chameleon-svg" viewBox="0 0 64 68" fill="none">
+                            <defs>
+                                <pattern id="pat-yellow-7" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+                                    <rect width="8" height="8" fill="#fef9c3" />
+                                    <rect width="3.5" height="8" fill="#fde047" />
+                                </pattern>
+                            </defs>
+                            <!-- Peeking hands-up pose -->
+                            <circle cx="32" cy="20" r="9.5" fill="url(#pat-yellow-7)" class="cham-body" />
+                            <rect x="23" y="31" width="18" height="23" rx="7" fill="url(#pat-yellow-7)" class="cham-body" />
+                            <path d="M23 35L12 21" stroke="url(#pat-yellow-7)" stroke-width="7.5" stroke-linecap="round" class="cham-limb" />
+                            <path d="M41 35L52 21" stroke="url(#pat-yellow-7)" stroke-width="7.5" stroke-linecap="round" class="cham-limb" />
+                            <rect x="24" y="51" width="7" height="13" rx="3.5" fill="url(#pat-yellow-7)" class="cham-body" />
+                            <rect x="33" y="51" width="7" height="13" rx="3.5" fill="url(#pat-yellow-7)" class="cham-body" />
+                        </svg>
+                    </button>
+                </div>
+
+                <form id="rsvp-form" class="rsvp-form">
+                    <div id="guests-container">
+                        <!-- Invitado #1 -->
+                        <div class="guest-card-block" data-guest-index="1">
+                            <div class="guest-card-header">
+                                <span class="guest-card-badge">JUGADOR #1</span>
+                            </div>
+
+                            <div class="form-group attendance-group">
+                                <label class="form-label">¿PODÉS VENIR AL CUMPLE DE MILO?</label>
+                                <div class="attendance-radios">
+                                    <div class="radio-pill">
+                                        <input type="radio" id="guest-1-yes" name="guest-1-attendance" value="SI" checked>
+                                        <label for="guest-1-yes" class="radio-pill-label">Sí, asistiré</label>
+                                    </div>
+                                    <div class="radio-pill">
+                                        <input type="radio" id="guest-1-no" name="guest-1-attendance" value="NO">
+                                        <label for="guest-1-no" class="radio-pill-label">No podré ir</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guest-1-name" class="form-label">NOMBRE DEL INVITADO *</label>
+                                <input type="text" id="guest-1-name" class="form-input guest-name-input"
+                                    placeholder="Ej: Lucas Gómez" required>
+                            </div>
+
+                            <div class="form-group guest-msg-group">
+                                <label for="guest-1-message" class="form-label">MENSAJE PARA MILO (O ALERGIAS / NOTA)</label>
+                                <textarea id="guest-1-message" class="form-textarea guest-msg-input"
+                                    placeholder="¡Feliz cumple Milo! Nos vemos allá..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="add-guest-wrapper">
+                        <button type="button" id="btn-add-guest" class="btn-add-guest">
+                            <span>+ AGREGAR A OTRO INVITADO</span>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn-editorial btn-whatsapp-rsvp">
+                        <svg class="btn-animated-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+                        </svg>
+                        <span>Confirmar por WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer-section">
+            <!-- HIDDEN CHAMELEON #9: ¡JEFE FINAL! Con gorrito de cumple camuflado en el footer oscuro -->
+            <button type="button"
+                class="hidden-chameleon camo-footer-boss"
+                data-chameleon-id="9"
+                data-camo-color="#22c55e"
+                data-camo-accent="#f43f5e"
+                data-callouts="¡JEFE EXPLOTADO!|¡GG!"
+                aria-label="Camaleón escondido 9 - Jefe">
+                <span class="chameleon-alert" aria-hidden="true">!</span>
+                <svg class="chameleon-svg" viewBox="0 0 76 92" fill="none">
+                    <defs>
+                        <pattern id="pat-boss-9" width="12" height="12" patternUnits="userSpaceOnUse">
+                            <rect width="12" height="12" fill="#1e293b" />
+                            <circle cx="4" cy="4" r="2" fill="#334155" />
+                            <circle cx="10" cy="9" r="1.4" fill="#166534" />
+                        </pattern>
+                    </defs>
+                    <!-- Tiny camouflaged party hat -->
+                    <polygon points="38,4 29,18 47,18" fill="#1e293b" class="cham-body" />
+                    <circle cx="38" cy="4" r="2.8" fill="#22c55e" class="cham-body" />
+                    <!-- Boss pose flexing -->
+                    <circle cx="38" cy="27" r="10" fill="url(#pat-boss-9)" class="cham-body" />
+                    <rect x="28" y="38" width="20" height="26" rx="8" fill="url(#pat-boss-9)" class="cham-body" />
+                    <path d="M28 43L15 39L18 27" stroke="url(#pat-boss-9)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="cham-limb" />
+                    <path d="M48 43L61 39L58 27" stroke="url(#pat-boss-9)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="cham-limb" />
+                    <rect x="29" y="61" width="8" height="22" rx="4" fill="url(#pat-boss-9)" class="cham-body" />
+                    <rect x="39" y="61" width="8" height="22" rx="4" fill="url(#pat-boss-9)" class="cham-body" />
+                </svg>
+            </button>
+
+            <div class="footer-monogram">M•9</div>
+            <h3 class="footer-title">Milo</h3>
+            <div class="footer-tagline">CUMPLE 9 AÑOS • MECCHA CHAMELEON</div>
+            <p class="footer-credits" id="footer-credits-text">
+                SÁBADO 9 DE ENERO • 16:00 A 19:00 HS • AV. NTRA. SRA. DEL ROSARIO 2165
+            </p>
+            <button type="button" id="btn-reset-footer" class="footer-reset-btn">
+                <span>🔄 Volver a esconder los 9 camaleones</span>
+            </button>
+        </footer>
+
+    </main>
+
+    <!-- VICTORY MODAL (when all 9/9 chameleons are exploded) -->
+    <div id="modal-victory" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+        <div class="modal-card victory-card">
+            <button id="btn-close-victory" class="modal-close-btn" type="button" aria-label="Cerrar">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="victory-trophy" aria-hidden="true">🏆</div>
+            <div class="victory-badge">MISIÓN CUMPLIDA • 9 / 9</div>
+            <h3 id="victory-title" class="modal-title">¡Sos un Maestro Buscador!</h3>
+            <p class="modal-subtitle">
+                ¡Encontraste e hiciste explotar a todos los camaleones escondidos!
+                Milo te espera el <strong>9 de Enero</strong> para festejar sus <strong>9 años</strong>.
+            </p>
+            <div class="victory-actions">
+                <button id="btn-victory-rsvp" type="button" class="btn-editorial btn-lime">
+                    <span>Ir a Confirmar Asistencia</span>
+                </button>
+                <button id="btn-victory-replay" type="button" class="btn-editorial btn-outline">
+                    <span>🔄 Jugar de Nuevo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Music / Sound Button (just like reference invitation) -->
+    <button id="floating-music-btn" class="floating-music-btn" type="button" title="Música y sonidos del juego" aria-label="Activar o desactivar sonido">
+        <svg id="icon-sound-on" class="music-animated-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="music-animated-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- Toast notification -->
+    <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    <script src="./js/app.js?v=1"></script>
+</body>
+
+</html>
