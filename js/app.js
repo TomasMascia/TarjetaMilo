@@ -844,7 +844,7 @@
                     <div class="form-group guest-msg-group">
                         <label for="guest-${idx}-message" class="form-label">MENSAJE PARA MILO (O ALERGIAS / NOTA)</label>
                         <textarea id="guest-${idx}-message" class="form-textarea guest-msg-input"
-                            placeholder="¡Feliz cumple Milo!"></textarea>
+                            placeholder="Ej: ¡Feliz cumple Milo!"></textarea>
                     </div>
                 `;
 
